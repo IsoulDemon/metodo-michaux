@@ -888,6 +888,100 @@
     letter-spacing: 8px;
   }
 
+  /* ===================== AUTOR ===================== */
+  .autor-section {
+    background: linear-gradient(160deg, #f5f0e8, #faf6ee);
+    padding: 60px 20px;
+    border-top: 1px solid #e8e4da;
+  }
+  .autor-section .inner { max-width: 680px; margin: 0 auto; }
+  .autor-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 36px 28px;
+    box-shadow: 0 8px 36px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    border-top: 6px solid var(--verde-claro);
+  }
+  .autor-photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--amarelo-ouro);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  }
+  .autor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--verde-escuro);
+    margin-bottom: 2px;
+  }
+  .autor-tag {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .autor-bio {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555;
+    max-width: 520px;
+  }
+  .autor-assinatura {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--verde-claro);
+    margin-top: 4px;
+  }
+
+  /* ===================== GARANTIA BADGE NO CARD OFERTA ===================== */
+  .garantia-badge-oferta {
+    background: linear-gradient(135deg, #1a3a1f, #2d5a35);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 2px solid rgba(92,184,92,0.4);
+    box-shadow: 0 4px 18px rgba(26,58,31,0.2);
+  }
+  .garantia-badge-oferta .gb-icon {
+    font-size: 44px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(245,200,66,0.6));
+    animation: shieldPulse 2s ease-in-out infinite;
+  }
+  @keyframes shieldPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .garantia-badge-oferta .gb-text strong {
+    display: block;
+    color: var(--amarelo-ouro);
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .garantia-badge-oferta .gb-text span {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
   /* Partículas spray */
   .spray-particle {
     position: absolute;
@@ -941,7 +1035,7 @@
     </div>
     <div class="stat-item">
       <span class="num">+38.000</span>
-      <span class="label">mulheres felizes</span>
+      <span class="label">clientes felizes</span>
     </div>
     <div class="stat-item">
       <span class="num">+500</span>
@@ -965,12 +1059,12 @@
   <h2 class="sec-title">Você já acordou e foi olhar sua plantinha preferida... e sentiu o coração apertar?</h2>
 
   <!-- Imagem da planta doente logo após o título -->
-  <img class="dor-plant-img" src="https://github.com/IsoulDemon/imgs-flores/blob/main/0f75b61e811fcf60e23a3f8ddbd09159.jpg?raw=true" alt="Planta precisando de cuidados" loading="lazy">
+  <img class="dor-plant-img" src="https://github.com/IsoulDemon/imgs-flores/blob/main/5c73506d-c744-4bce-aab9-a311b5fe4b1b.jpg?raw=true" alt="Planta precisando de cuidados" loading="lazy">
 
   <p class="body-text">Folhas amarelas. Caule mole. Flores caindo antes de abrir. A terra ressecada ou encharcada demais. E você sem saber o que fazer.</p>
 
   <div class="dor-block">
-    <p><strong>Você não é a única.</strong> Isso acontece com mulheres que amam plantas de verdade — porque quando você cuida, qualquer sinal de que a planta está sofrendo dói também.</p>
+    <p><strong>Você não é o único.</strong> Isso acontece com mulheres que amam plantas de verdade — porque quem ama plantas de verdade sente junto quando ela sofre.</p>
     <ul class="dor-list">
       <li>Sua orquídea que não floresce faz mais de um ano</li>
       <li>O jade que está "caindo aos pedaços" sem motivo aparente</li>
@@ -1059,7 +1153,7 @@
       <div class="step-num">4</div>
       <div>
         <h4>Resultados visíveis em dias, não meses</h4>
-        <p>As fórmulas botânicas agem diretamente nas raízes e nos tecidos da planta. Por isso as clientes veem melhora em 3 a 7 dias, sem esperar semanas para saber se funcionou.</p>
+        <p>As fórmulas botânicas agem diretamente nas raízes e nos tecidos da planta. Por isso os clientes veem melhora em 3 a 7 dias, sem esperar semanas para saber se funcionou.</p>
       </div>
     </div>
   </div>
@@ -1082,7 +1176,7 @@
 <!-- ==================== CARROSSEL RESULTADOS ==================== -->
 <div class="resultados-section">
   <div class="inner">
-    <h2 class="sec-title">Plantas <em>revividas</em> pelas nossas clientes</h2>
+    <h2 class="sec-title">Plantas <em>revividas</em> pelas nossos clientes</h2>
     <p class="body-text" style="text-align:center">Resultados reais de quem usou as receitas do método.</p>
   </div>
 
@@ -1199,7 +1293,7 @@
 <!-- ==================== DEPOIMENTOS ==================== -->
 <div class="depo-section">
   <div class="inner">
-    <h2 class="sec-title">O que nossas clientes estão <em>falando</em></h2>
+    <h2 class="sec-title">O que nossos clientes estão <em>falando</em></h2>
 
     <div class="depo-cards">
       <div class="depo-card">
@@ -1247,7 +1341,7 @@
 
       <div class="depo-card">
         <div class="depo-stars">★★★★★</div>
-        <p>Nunca imaginei que bicarbonato e canela pudessem salvar minha samambaia. Em 6 dias as folhas já estavam viçosas. Método incrível, recomendo pra todas!</p>
+        <p>Nunca imaginei que bicarbonato e canela pudessem salvar minha samambaia. Em 6 dias as folhas já estavam viçosas. Método incrível, recomendo pra todos!</p>
         <div class="depo-author">
           <div class="depo-avatar">
             <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/f640f4b591362c49d65b5f9d2c2fce62.jpg?raw=true" alt="Neide Aparecida">
@@ -1338,6 +1432,15 @@
           <div class="economia">🔥 Você economiza R$182,10</div>
         </div>
 
+        <!-- BADGE GARANTIA -->
+        <div class="garantia-badge-oferta">
+          <div class="gb-icon">🛡️</div>
+          <div class="gb-text">
+            <strong>Garantia total de 7 dias</strong>
+            <span>Não gostou? É só mandar uma mensagem e devolvemos 100% do seu dinheiro — sem perguntas, sem burocracia.</span>
+          </div>
+        </div>
+
         <!-- JUSTIFICATIVA DE PREÇO -->
         <div class="justif">
           <button class="justif-toggle" onclick="toggleJustif(this)">
@@ -1375,7 +1478,7 @@
 <div class="como-funciona">
   <div class="inner">
     <h2 class="sec-title">Como <em>funciona</em>? É simples assim:</h2>
-    <p class="body-text" style="text-align:center">Para quem não está muito acostumada com compras online — fique tranquila, é bem fácil. Olha só:</p>
+    <p class="body-text" style="text-align:center">Para quem não está muito acostumado com compras online — fique tranquilo, é bem fácil. Olha só:</p>
 
     <div class="passo-a-passo">
       <div class="passo">
@@ -1429,9 +1532,29 @@
     <div class="garantia-box">
       <div class="garantia-icon">🛡️</div>
       <h3>Garantia de 7 dias — sem pergunta</h3>
-      <p>Se você acessar o material, aplicar alguma receita, e não ficar satisfeita por qualquer motivo — é só me mandar uma mensagem em até 7 dias e eu devolvo 100% do seu dinheiro. Sem burocracia, sem perguntas, sem enrolação.</p>
+      <p>Se você acessar o material, aplicar alguma receita, e não ficar satisfeito por qualquer motivo — é só me mandar uma mensagem em até 7 dias e eu devolvo 100% do seu dinheiro. Sem burocracia, sem perguntas, sem enrolação.</p>
       <br>
-      <p>Eu faço essa garantia porque sei que o método funciona. Mas quero que você se sinta completamente segura para experimentar.</p>
+      <p>Eu faço essa garantia porque sei que o método funciona. Mas quero que você se sinta completamente seguro para experimentar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SOBRE A AUTORA ==================== -->
+<div class="autor-section">
+  <div class="inner">
+    <h2 class="sec-title">Quem está <em>por trás</em> disso?</h2>
+    <div class="autor-card">
+      <img class="autor-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/0f75b61e811fcf60e23a3f8ddbd09159.jpg?raw=true" alt="Maria Betânia">
+      <div>
+        <div class="autor-name">Maria Betânia</div>
+        <div class="autor-tag">🌿 Botânica e Apaixonada por Plantas</div>
+        <p class="autor-bio">
+          Há mais de 20 anos trabalho com plantas medicinais, ornamentais e de jardim. Aprendi as receitas botânicas europeias com livros raros que passei anos pesquisando — e vi com os próprios olhos plantas que "todo mundo" achava que estavam mortas voltarem à vida com ingredientes simples de cozinha.
+          <br><br>
+          O que me motivou a criar esse material foi simples: <strong>esse conhecimento não pode ficar escondido</strong>. Ele precisa chegar na mão de quem cuida com carinho das suas plantas — independente de ter dinheiro para pagar consultoria especializada ou não. Por isso, coloquei um preço acessível. Quero que qualquer pessoa consiga reviver sua planta.
+        </p>
+        <div class="autor-assinatura">Maria Betânia 🌸</div>
+      </div>
     </div>
   </div>
 </div>
@@ -1455,11 +1578,11 @@
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>Em quanto tempo verei resultado?</span><span class="arrow">▼</span></button>
-      <div class="faq-a">A maioria das clientes relata melhora visível entre 3 e 7 dias após a primeira aplicação. Plantas muito debilitadas podem levar um pouco mais. Mas o começo da recuperação — folhas mais firmes, cores voltando — costuma aparecer rápido.</div>
+      <div class="faq-a">A maioria dos clientes relata melhora visível entre 3 e 7 dias após a primeira aplicação. Plantas muito debilitadas podem levar um pouco mais. Mas o começo da recuperação — folhas mais firmes, cores voltando — costuma aparecer rápido.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>E se eu não gostar? Tenho como pedir o dinheiro de volta?</span><span class="arrow">▼</span></button>
-      <div class="faq-a">Sim! Você tem 7 dias de garantia total. Se por qualquer motivo não ficar satisfeita, é só entrar em contato e devolvemos 100% do valor pago. Sem pergunta, sem dificuldade.</div>
+      <div class="faq-a">Sim! Você tem 7 dias de garantia total. Se por qualquer motivo não ficar satisfeito, é só entrar em contato e devolvemos 100% do valor pago. Sem pergunta, sem dificuldade.</div>
     </div>
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)"><span>Como faço para pagar? É seguro?</span><span class="arrow">▼</span></button>
@@ -1822,23 +1945,28 @@ setTimeout(() => {
   canvas.addEventListener('mouseleave', () => { isSpraying = false; });
 
   canvas.addEventListener('touchstart', e => {
-    e.preventDefault();
     isSpraying = true;
+    const rect = canvas.getBoundingClientRect();
+    const pos = getCanvasPos(e, rect);
+    sprayerPos = pos;
+    sprayAt(pos.x, pos.y);
+    // só previne default se claramente dentro do canvas (toque único)
+    if (e.touches.length === 1) e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', e => {
+    if (!isSpraying) return; // se não está borrifando, deixa rolar
+    e.preventDefault();
     const rect = canvas.getBoundingClientRect();
     const pos = getCanvasPos(e, rect);
     sprayerPos = pos;
     sprayAt(pos.x, pos.y);
   }, { passive: false });
 
-  canvas.addEventListener('touchmove', e => {
-    e.preventDefault();
-    const rect = canvas.getBoundingClientRect();
-    const pos = getCanvasPos(e, rect);
-    sprayerPos = pos;
-    if (isSpraying) sprayAt(pos.x, pos.y);
-  }, { passive: false });
-
-  canvas.addEventListener('touchend', () => { isSpraying = false; });
+  canvas.addEventListener('touchend', () => {
+    isSpraying = false;
+    // não previne default no touchend — libera o scroll normal
+  });
 
   function loop() {
     updateParticles();
