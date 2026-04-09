@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receita Botânica | Reviva Sua Planta em Dias</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- UTMify pixel tracking -->
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-xcod-sck
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+<script>
+  window.pixelId = "69d72a918ec25a617719c1d9";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+</script>
+
+<style>
+  :root {
+    --verde-escuro: #1a3a1f;
+    --verde-medio: #2d5a35;
+    --verde-claro: #4a8c55;
+    --verde-folha: #5cb85c;
+    --amarelo-ouro: #f5c842;
+    --laranja-quente: #e8873a;
+    --creme: #faf6ee;
+    --branco: #ffffff;
+    --cinza-texto: #444;
+    --vermelho-alerta: #c0392b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--creme);
+    color: var(--cinza-texto);
+    overflow-x: hidden;
+  }
+
+  /* ===================== SCROLL ARROWS ===================== */
+  .scroll-arrow {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    animation: arrowAppear 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .scroll-arrow span {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-right: 4px solid var(--amarelo-ouro);
+    border-bottom: 4px solid var(--amarelo-ouro);
+    transform: rotate(45deg);
+    border-radius: 0 0 4px 0;
+    animation: arrowBounce 1s ease-in-out infinite;
+  }
+  .scroll-arrow span:nth-child(2) { animation-delay: 0.15s; opacity: 0.7; }
+  .scroll-arrow span:nth-child(3) { animation-delay: 0.3s; opacity: 0.4; }
+  @keyframes arrowBounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+  @keyframes arrowAppear {
+    0%, 15% { opacity: 0; }
+    30%, 70% { opacity: 1; }
+    85%, 100% { opacity: 0; }
+  }
+
+  /* ===================== NOTIFICATION BAR ===================== */
+  .notif-bar {
+    background: var(--verde-escuro);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    position: relative;
+    z-index: 100;
+    font-family: 'Nunito', sans-serif;
+  }
+  .notif-bar span { color: var(--amarelo-ouro); font-weight: 800; }
+
+  /* ===================== TOAST NOTIFICATIONS ===================== */
+  #toast-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toast {
+    background: var(--verde-escuro);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 280px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-left: 4px solid var(--verde-folha);
+    animation: slideIn 0.4s ease, fadeOut 0.5s ease 3.5s forwards;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast .toast-icon { font-size: 20px; }
+  @keyframes slideIn { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes fadeOut { to { opacity: 0; transform: translateX(-120%); } }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    background: linear-gradient(160deg, var(--verde-escuro) 0%, var(--verde-medio) 60%, #1e4a26 100%);
+    padding: 50px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--amarelo-ouro);
+    color: var(--verde-escuro);
+    font-weight: 900;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 7vw, 52px);
+    color: var(--branco);
+    line-height: 1.2;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .hero h1 em {
+    color: var(--amarelo-ouro);
+    font-style: italic;
+  }
+  .hero p.sub {
+    color: rgba(255,255,255,0.88);
+    font-size: clamp(15px, 4vw, 19px);
+    max-width: 560px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+
+  /* Hero image - antes/depois */
+  .hero-img-wrap {
+    max-width: 480px;
+    margin: 0 auto 28px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    border: 3px solid rgba(245,200,66,0.4);
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    display: block;
+  }
+
+  /* Mockup produto no hero */
+  .hero-product-wrap {
+    max-width: 260px;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+  }
+  .hero-product-wrap img {
+    width: 100%;
+    display: block;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .stat-item { text-align: center; }
+  .stat-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--amarelo-ouro);
+    font-weight: 700;
+    display: block;
+  }
+  .stat-item .label { color: rgba(255,255,255,0.75); font-size: 12px; }
+
+  /* ===================== CTA BUTTON ===================== */
+  .btn-cta {
+    display: block;
+    background: linear-gradient(135deg, #f5c842, #e8a020);
+    color: var(--verde-escuro);
+    font-weight: 900;
+    font-size: clamp(16px, 4vw, 20px);
+    text-align: center;
+    padding: 20px 36px;
+    border-radius: 60px;
+    text-decoration: none;
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 6px 30px rgba(245,200,66,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-cta::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255,255,255,0.3);
+    transform: skewX(-20deg);
+    animation: shine 3s infinite;
+  }
+  @keyframes shine { 0%,100%{left:-60%} 50%{left:120%} }
+  .btn-cta:active { transform: scale(0.97); }
+  .btn-cta small { display: block; font-size: 12px; font-weight: 400; margin-top: 4px; opacity: 0.8; }
+
+  /* ===================== SECTION BASE ===================== */
+  section { padding: 60px 20px; max-width: 680px; margin: 0 auto; }
+  section.full { max-width: 100%; padding-left: 0; padding-right: 0; }
+  h2.sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 5vw, 36px);
+    color: var(--verde-escuro);
+    line-height: 1.3;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  h2.sec-title em { color: var(--verde-claro); font-style: italic; }
+  p.body-text { font-size: 16px; line-height: 1.8; color: #555; margin-bottom: 14px; }
+
+  /* ===================== DOR ===================== */
+  .dor-block {
+    background: #fff;
+    border-left: 5px solid var(--vermelho-alerta);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 20px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+  .dor-block p { font-size: 16px; line-height: 1.8; }
+  .dor-list { list-style: none; padding: 0; margin: 16px 0; }
+  .dor-list li {
+    padding: 10px 0 10px 36px;
+    position: relative;
+    font-size: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 1.5;
+  }
+  .dor-list li::before { content: '😔'; position: absolute; left: 0; top: 10px; }
+  .dor-list li:last-child { border-bottom: none; }
+
+  /* Segunda dobra - imagem entre título e parágrafo */
+  .dor-plant-img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 14px;
+    margin: 16px auto 20px;
+    display: block;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    object-fit: cover;
+    max-height: 320px;
+  }
+
+  /* ===================== STATUS ===================== */
+  .status-block {
+    background: linear-gradient(135deg, #f0f9f1, #e8f5e9);
+    border: 1px solid #b8debb;
+    border-radius: 16px;
+    padding: 28px;
+    margin: 20px 0;
+  }
+  .status-list { list-style: none; padding: 0; margin: 16px 0; }
+  .status-list li {
+    padding: 10px 0 10px 40px;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .status-list li:last-child { border-bottom: none; }
+  .status-list li::before { position: absolute; left: 0; top: 10px; font-size: 22px; }
+  .status-list li.star::before { content: '⭐'; }
+  .status-list li.heart::before { content: '💚'; }
+  .status-list li.trophy::before { content: '🏆'; }
+  .status-list li.eye::before { content: '👀'; }
+
+  /* ===================== FAIL SECTION ===================== */
+  .fail-section {
+    background: var(--verde-escuro);
+    padding: 60px 20px;
+    color: #fff;
+  }
+  .fail-section .inner { max-width: 680px; margin: 0 auto; }
+  .fail-section h2 { color: #fff; text-align: center; margin-bottom: 24px; }
+  .fail-section h2 em { color: var(--amarelo-ouro); }
+  .fail-cards { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+  .fail-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px 22px;
+    border-left: 4px solid rgba(255,255,255,0.2);
+  }
+  .fail-card strong { color: var(--amarelo-ouro); display: block; margin-bottom: 6px; }
+  .fail-card p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+
+  /* ===================== MECANISMO ===================== */
+  .mecanismo { background: #fff; padding: 60px 20px; }
+  .mecanismo .inner { max-width: 680px; margin: 0 auto; }
+  .step-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    padding: 20px;
+    background: var(--creme);
+    border-radius: 14px;
+    border: 1px solid #e0ddd5;
+  }
+  .step-num {
+    background: var(--verde-claro);
+    color: #fff;
+    font-weight: 900;
+    font-size: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-card h4 { color: var(--verde-escuro); font-size: 16px; margin-bottom: 6px; font-weight: 700; }
+  .step-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+  /* ===================== EXPERT ===================== */
+  .expert-section { background: var(--creme); padding: 60px 20px; }
+  .expert-section .inner { max-width: 680px; margin: 0 auto; }
+  .expert-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+    border-top: 6px solid var(--verde-claro);
+  }
+  .expert-photo-placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-claro));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin: 0 auto 20px;
+    border: 4px solid var(--amarelo-ouro);
+  }
+  .expert-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--verde-escuro);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .expert-title { text-align: center; color: var(--verde-claro); font-size: 14px; margin-bottom: 20px; }
+
+  /* ===================== CARROSSEL RESULTADOS ===================== */
+  .resultados-section {
+    padding: 60px 20px;
+    background: #f0f9f1;
+    overflow: hidden;
+  }
+  .resultados-section .inner { max-width: 680px; margin: 0 auto; }
+  .carousel-track-wrap {
+    overflow: hidden;
+    margin: 30px -20px 0;
+    position: relative;
+  }
+  .carousel-track-wrap::before,
+  .carousel-track-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .carousel-track-wrap::before { left: 0; background: linear-gradient(to right, #f0f9f1, transparent); }
+  .carousel-track-wrap::after { right: 0; background: linear-gradient(to left, #f0f9f1, transparent); }
+  .carousel-track {
+    display: flex;
+    gap: 18px;
+    animation: scrollCarousel 32s linear infinite;
+    width: max-content;
+    padding: 0 20px;
+  }
+  .carousel-track:hover { animation-play-state: paused; }
+  @keyframes scrollCarousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .result-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+    width: 240px;
+    flex-shrink: 0;
+    border: 1px solid #e0ddd5;
+  }
+  .result-card img.plant-photo {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .result-card-footer {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .result-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--verde-folha);
+  }
+  .result-name { font-size: 13px; font-weight: 700; color: var(--verde-escuro); }
+  .result-city { font-size: 11px; color: #888; }
+
+  /* ===================== DEPOIMENTOS ===================== */
+  .depo-section { padding: 60px 20px; background: #fff; }
+  .depo-section .inner { max-width: 680px; margin: 0 auto; }
+  .depo-cards { display: flex; flex-direction: column; gap: 18px; margin-top: 30px; }
+  .depo-card {
+    background: var(--creme);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #e8e4da;
+    position: relative;
+  }
+  .depo-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    color: var(--verde-claro);
+    opacity: 0.3;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    line-height: 1;
+  }
+  .depo-stars { color: #f5c842; font-size: 18px; margin-bottom: 10px; }
+  .depo-card p { font-size: 15px; line-height: 1.7; color: #555; font-style: italic; padding-left: 10px; }
+  .depo-author {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .depo-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .depo-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .depo-author-info strong { display: block; font-size: 14px; color: var(--verde-escuro); }
+  .depo-author-info span { font-size: 12px; color: #888; }
+  .depo-plant-img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 14px 0;
+    display: block;
+  }
+
+  /* ===================== OFERTA ===================== */
+  .oferta-section {
+    background: linear-gradient(160deg, var(--verde-escuro), #0d2410);
+    padding: 70px 20px;
+  }
+  .oferta-section .inner { max-width: 680px; margin: 0 auto; }
+  .oferta-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .oferta-header {
+    background: linear-gradient(135deg, var(--verde-claro), var(--verde-medio));
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .oferta-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .oferta-header p { color: rgba(255,255,255,0.85); font-size: 14px; }
+  .oferta-body { padding: 28px 24px; }
+
+  /* Mockup produto na oferta */
+  .oferta-mockup {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .oferta-mockup img {
+    max-width: 200px;
+    width: 100%;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.25));
+  }
+
+  .bonus-list { list-style: none; margin: 0 0 24px; }
+  .bonus-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 15px;
+  }
+  .bonus-list li:last-child { border-bottom: none; }
+  .bonus-list .check {
+    background: var(--verde-claro);
+    color: #fff;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bonus-list .bonus-name { font-weight: 700; color: var(--verde-escuro); }
+  .bonus-list .bonus-val { color: var(--vermelho-alerta); text-decoration: line-through; font-size: 13px; }
+  .preco-ancora {
+    text-align: center;
+    margin: 20px 0;
+    padding: 24px;
+    background: var(--creme);
+    border-radius: 16px;
+  }
+  .preco-ancora .de {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 20px;
+    display: block;
+  }
+  .preco-ancora .por { color: #888; font-size: 13px; display: block; margin: 4px 0; }
+  .preco-ancora .valor {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: var(--verde-escuro);
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+  }
+  .preco-ancora .parcela { color: #666; font-size: 13px; margin-top: 6px; }
+  .preco-ancora .economia {
+    display: inline-block;
+    background: var(--vermelho-alerta);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  /* ===================== JUSTIFICATIVA DE PREÇO ===================== */
+  .justif {
+    margin: 20px 0;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(90deg, var(--amarelo-ouro), #ff9500, var(--amarelo-ouro)) border-box;
+    animation: borderGlow 2s ease-in-out infinite;
+  }
+  @keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,66,0); }
+    50% { box-shadow: 0 0 14px 4px rgba(245,200,66,0.5); }
+  }
+  .justif-toggle {
+    background: linear-gradient(135deg, #fffbea, #fff8d6);
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--verde-escuro);
+    user-select: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+    gap: 10px;
+  }
+  .justif-toggle::before {
+    content: '👆';
+    font-size: 18px;
+    animation: pointBounce 0.7s ease-in-out infinite alternate;
+    flex-shrink: 0;
+  }
+  @keyframes pointBounce {
+    from { transform: translateY(0) rotate(-10deg); }
+    to { transform: translateY(-4px) rotate(10deg); }
+  }
+  .justif-toggle .arrow-glow {
+    font-size: 22px;
+    flex-shrink: 0;
+    animation: arrowGlow 1s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px rgba(245,200,66,0.9));
+  }
+  @keyframes arrowGlow {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.2); opacity: 1; }
+  }
+  .justif-content {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555;
+    border-top: 1px solid #f0e8b0;
+    display: none;
+  }
+  .justif-content.open { display: block; }
+  .justif-content strong { color: var(--verde-escuro); }
+
+  /* ===================== COMO FUNCIONA ===================== */
+  .como-funciona { background: var(--creme); padding: 60px 20px; }
+  .como-funciona .inner { max-width: 680px; margin: 0 auto; }
+  .passo-a-passo { display: flex; flex-direction: column; gap: 0; margin: 30px 0; }
+  .passo {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    position: relative;
+    padding-bottom: 32px;
+  }
+  .passo:last-child { padding-bottom: 0; }
+  .passo-esq { display: flex; flex-direction: column; align-items: center; }
+  .passo-num {
+    background: var(--verde-escuro);
+    color: #fff;
+    font-weight: 900;
+    font-size: 18px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .passo-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--verde-claro), transparent);
+    margin: 6px 0;
+    min-height: 30px;
+  }
+  .passo:last-child .passo-line { display: none; }
+  .passo-info { padding-top: 10px; }
+  .passo-info h4 { font-size: 17px; color: var(--verde-escuro); margin-bottom: 6px; font-weight: 700; }
+  .passo-info p { font-size: 14px; color: #666; line-height: 1.6; }
+  .passo-info .tag {
+    display: inline-block;
+    background: var(--verde-claro);
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===================== ANIMAÇÃO ORQUÍDEA ===================== */
+  .orquidea-game-section {
+    background: linear-gradient(160deg, #0d1f10, #1a3a1f 60%, #0f2a14);
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .orquidea-game-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(92,184,92,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .orquidea-game-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 5vw, 32px);
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .orquidea-game-section h2 em { color: var(--amarelo-ouro); font-style: italic; }
+  .orquidea-game-section p.hint {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .game-canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    height: 360px;
+    user-select: none;
+  }
+  #orchid-canvas {
+    width: 100%;
+    height: 100%;
+  }
+  .sprayer-wrap {
+    position: absolute;
+    width: 80px;
+    pointer-events: none;
+    transform-origin: 60% 80%;
+    transition: transform 0.05s;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,0.5));
+  }
+  .game-instruction {
+    margin-top: 16px;
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+  }
+  .game-instruction span {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-weight: 700;
+    color: var(--amarelo-ouro);
+  }
+
+  /* ===================== GARANTIA ===================== */
+  .garantia-section { padding: 60px 20px; background: #fff; }
+  .garantia-section .inner { max-width: 680px; margin: 0 auto; text-align: center; }
+  .garantia-box {
+    background: linear-gradient(135deg, #f0f9f1, #e8f5e9);
+    border: 2px solid #b8debb;
+    border-radius: 20px;
+    padding: 36px 28px;
+    margin-top: 24px;
+  }
+  .garantia-icon { font-size: 64px; margin-bottom: 16px; }
+  .garantia-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--verde-escuro);
+    margin-bottom: 14px;
+  }
+  .garantia-box p { font-size: 15px; color: #555; line-height: 1.8; }
+
+  /* ===================== FAQ ===================== */
+  .faq-section { padding: 60px 20px; background: var(--creme); }
+  .faq-section .inner { max-width: 680px; margin: 0 auto; }
+  .faq-item {
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid #e8e4da;
+  }
+  .faq-q {
+    padding: 18px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--verde-escuro);
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    gap: 10px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .faq-q .arrow { font-size: 20px; flex-shrink: 0; transition: transform 0.3s; }
+  .faq-q.open .arrow { transform: rotate(180deg); }
+  .faq-a {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.8;
+  }
+  .faq-a.open { max-height: 300px; padding: 0 20px 18px; }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--verde-escuro);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: var(--amarelo-ouro); }
+
+  /* ===================== FLOATING CTA ===================== */
+  .floating-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+    padding: 14px 20px;
+    z-index: 500;
+    display: none;
+    box-shadow: 0 -6px 30px rgba(0,0,0,0.3);
+  }
+  .floating-cta .btn-cta { max-width: 500px; font-size: 15px; padding: 16px 24px; }
+  .floating-cta.visible { display: block; }
+
+  .divider {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 22px;
+    opacity: 0.3;
+    letter-spacing: 8px;
+  }
+
+  /* Partículas spray */
+  .spray-particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particleFly 0.8s ease-out forwards;
+  }
+  @keyframes particleFly {
+    0% { opacity: 1; transform: scale(1) translate(0,0); }
+    100% { opacity: 0; transform: scale(0.2) translate(var(--dx), var(--dy)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- SETA DE SCROLL -->
+<div class="scroll-arrow" id="scrollArrow">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- NOTIF BAR -->
+<div class="notif-bar">
+  🌿 <span>OFERTA ESPECIAL:</span> Apenas hoje — Acesso Completo por R$27,90 | Garantia de 7 dias
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-badge">🌸 Método Exclusivo de Botânicos Europeus</div>
+  <h1>Sua planta está <em>murchando</em>?<br>Ela pode estar viva em <em>dias.</em></h1>
+  <p class="sub">Descubra a receita caseira usada por botânicos franceses e ingleses há mais de 200 anos — feita especialmente para <strong style="color:#f5c842">cada tipo de planta</strong>, com ingredientes que você já tem em casa.</p>
+
+  <!-- Imagem antes e depois -->
+  <div class="hero-img-wrap">
+    <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-4373fbb0-1de5-47aa-872d-e42f39d03034.png?raw=true" alt="Antes e depois da planta revivida" loading="eager">
+  </div>
+
+  <!-- Produto mockup no hero -->
+  <div class="hero-product-wrap">
+    <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-928e9588-6c96-4804-a50c-165ab016c995-removebg-preview.png?raw=true" alt="Receita Botânica - Produto" loading="eager">
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="num">+115.000</span>
+      <span class="label">plantas revividas</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">+38.000</span>
+      <span class="label">mulheres felizes</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">+500</span>
+      <span class="label">receitas</span>
+    </div>
+    <div class="stat-item">
+      <span class="num">97%</span>
+      <span class="label">aprovação</span>
+    </div>
+  </div>
+
+  <br><br>
+  <a href="https://ggcheckout.app/checkout/v2/siIMiQ296nVYH5FS237Z" class="btn-cta">
+    🌿 Quero Reviver Minha Planta Agora
+    <small>Acesso imediato por apenas R$27,90</small>
+  </a>
+</div>
+
+<!-- ==================== DOR ==================== -->
+<section>
+  <h2 class="sec-title">Você já acordou e foi olhar sua plantinha preferida... e sentiu o coração apertar?</h2>
+
+  <!-- Imagem da planta doente logo após o título -->
+  <img class="dor-plant-img" src="https://github.com/IsoulDemon/imgs-flores/blob/main/0f75b61e811fcf60e23a3f8ddbd09159.jpg?raw=true" alt="Planta precisando de cuidados" loading="lazy">
+
+  <p class="body-text">Folhas amarelas. Caule mole. Flores caindo antes de abrir. A terra ressecada ou encharcada demais. E você sem saber o que fazer.</p>
+
+  <div class="dor-block">
+    <p><strong>Você não é a única.</strong> Isso acontece com mulheres que amam plantas de verdade — porque quando você cuida, qualquer sinal de que a planta está sofrendo dói também.</p>
+    <ul class="dor-list">
+      <li>Sua orquídea que não floresce faz mais de um ano</li>
+      <li>O jade que está "caindo aos pedaços" sem motivo aparente</li>
+      <li>Aquela roseira que você recebeu de presente e está morrendo</li>
+      <li>O jardim que ficou feio depois que mudou a época de chuva</li>
+      <li>Plantar e perder, de novo e de novo — cansa, né?</li>
+    </ul>
+    <p>E o pior de tudo é que você já tentou <strong>de tudo.</strong></p>
+  </div>
+</section>
+
+<!-- ==================== STATUS ==================== -->
+<section style="background:#f0f9f1; max-width:100%; padding:50px 20px;">
+  <div style="max-width:680px; margin:0 auto">
+    <h2 class="sec-title">Imagine como seria <em>diferente...</em></h2>
+    <p class="body-text" style="text-align:center">Com as receitas certas, o que você vai sentir não é só alívio — é orgulho.</p>
+    <div class="status-block">
+      <ul class="status-list">
+        <li class="eye">Suas amigas do grupo de plantas te perguntando: <em>"Como você fez isso?! Qual é o seu segredo?"</em></li>
+        <li class="trophy">Ter o jardim mais bonito da rua — e saber que foi você quem fez.</li>
+        <li class="star">A sua visitante chegando na sua casa e não conseguir tirar os olhos das suas flores.</li>
+        <li class="heart">Aquela paz de olhar para sua varanda e ver tudo verde, viçoso, florindo — do jeito que deveria ser.</li>
+        <li class="star">Nunca mais perder uma planta por não saber o que ela precisava.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== POR QUE OUTROS NAO FUNCIONAM ==================== -->
+<div class="fail-section full">
+  <div class="inner">
+    <h2 class="sec-title">Você já tentou várias coisas... e provavelmente <em>não foi culpa sua</em> não funcionar.</h2>
+    <p style="color:rgba(255,255,255,0.8); text-align:center; font-size:15px; margin-bottom:10px">O problema é que as soluções comuns não atacam a causa real de cada planta.</p>
+    <div class="fail-cards">
+      <div class="fail-card">
+        <strong>💧 "Regar todo dia" — mas cada planta tem um ritmo diferente</strong>
+        <p>O que salva uma orquídea pode matar um cacto. Regras genéricas de rega causam mais danos do que curam.</p>
+      </div>
+      <div class="fail-card">
+        <strong>🧪 Adubo comprado no mercado — fórmula padrão para planta padrão</strong>
+        <p>Adubo genérico não sabe se sua planta está com fungo, com deficiência de magnésio, ou simplesmente estressada pelo calor.</p>
+      </div>
+      <div class="fail-card">
+        <strong>🌐 Vídeo aleatório no YouTube — cada um fala uma coisa diferente</strong>
+        <p>Sem saber o nome exato da sua planta e o que ela está sofrendo, qualquer conselho vira adivinhação.</p>
+      </div>
+      <div class="fail-card">
+        <strong>🏪 Produto caro da floricultura — e a planta continua igual</strong>
+        <p>A maioria dos produtos trata o sintoma, não a causa. É como tomar analgésico para uma infecção — alivia na hora, mas não resolve.</p>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.8); text-align:center; font-size:15px; margin-top:10px">
+      A diferença do Método Michaux é simples: ele foi desenvolvido <strong style="color:var(--amarelo-ouro)">planta por planta</strong>. Cada receita é feita para uma planta específica, atacando a causa real do problema dela.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== MECANISMO ==================== -->
+<div class="mecanismo">
+  <div class="inner">
+    <h2 class="sec-title">O que os outros produtos <em>não conseguem fazer</em> — essa receita faz em poucos dias</h2>
+    <p class="body-text" style="text-align:center">O segredo não é o ingrediente — é a <strong>combinação certa de ingredientes, na dose certa, para o problema certo de cada planta.</strong></p>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div>
+        <h4>Identificação específica do problema</h4>
+        <p>Cada receita começa com o diagnóstico: amarelamento, murcha, queimado, sem flor? A raiz de cada problema é diferente, e o tratamento também.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div>
+        <h4>Receita formulada para aquela planta</h4>
+        <p>Diferente de remédios genéricos, cada fórmula usa ingredientes que a planta específica consegue absorver com eficiência máxima — como água com bicarbonato de sódio para fungos em rosas, mas nunca em suculentas.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div>
+        <h4>Ingredientes que você já tem em casa</h4>
+        <p>Vinagre, casca de ovo, canela, mel, água com limão — ingredientes simples e baratos que, combinados na proporção certa, produzem resultados que os produtos caros não conseguem.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div>
+        <h4>Resultados visíveis em dias, não meses</h4>
+        <p>As fórmulas botânicas agem diretamente nas raízes e nos tecidos da planta. Por isso as clientes veem melhora em 3 a 7 dias, sem esperar semanas para saber se funcionou.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ANIMAÇÃO BORRIFADOR ORQUÍDEA ==================== -->
+<div class="orquidea-game-section">
+  <h2>Veja a <em>mágica acontecer</em> 🌺</h2>
+  <p class="hint">Borrife a planta e veja ela reviver com a receita do método!</p>
+
+  <div class="game-canvas-wrap" id="gameWrap">
+    <canvas id="orchid-canvas" width="380" height="360"></canvas>
+    <img id="sprayer" class="sprayer-wrap" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 120'%3E%3Crect x='30' y='60' width='36' height='50' rx='8' fill='%232d5a35'/%3E%3Crect x='34' y='50' width='28' height='18' rx='4' fill='%234a8c55'/%3E%3Crect x='22' y='54' width='14' height='8' rx='4' fill='%231a3a1f'/%3E%3Crect x='8' y='48' width='16' height='6' rx='3' fill='%231a3a1f'/%3E%3Crect x='6' y='44' width='4' height='14' rx='2' fill='%23f5c842'/%3E%3Ccircle cx='62' cy='72' r='5' fill='%23f5c842'/%3E%3Crect x='56' y='54' width='12' height='22' rx='4' fill='%235cb85c' opacity='.4'/%3E%3C/svg%3E" alt="borrifador" style="display:none">
+  </div>
+  <div class="game-instruction">
+    📱 Toque na planta para borrifar &nbsp;|&nbsp; 🖥️ <span>Passe o mouse e clique</span>
+  </div>
+</div>
+
+<!-- ==================== CARROSSEL RESULTADOS ==================== -->
+<div class="resultados-section">
+  <div class="inner">
+    <h2 class="sec-title">Plantas <em>revividas</em> pelas nossas clientes</h2>
+    <p class="body-text" style="text-align:center">Resultados reais de quem usou as receitas do método.</p>
+  </div>
+
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Cards originais -->
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-f30d9358-2014-4ba6-9795-5990d7d7622d.png?raw=true" alt="Planta revivida" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/4d453ccacc80cef6799a08474ed7065d.jpg?raw=true" alt="">
+          <div>
+            <div class="result-name">Ana Paula M.</div>
+            <div class="result-city">São Paulo, SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-4a68b561-2038-4a58-a43d-fe4e3a4c100e.png?raw=true" alt="Planta revivida" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/79a0b857dd6d3436297d15628583874f.jpg?raw=true" alt="">
+          <div>
+            <div class="result-name">Conceição R.</div>
+            <div class="result-city">Belo Horizonte, MG</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/5c001b9bfdcc9e6f7e6cbe492cb4bfcf.jpg?raw=true" alt="Planta revivida" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/c9093bbdfd55c9042aa14aa541e56640.jpg?raw=true" alt="">
+          <div>
+            <div class="result-name">Joelma F.</div>
+            <div class="result-city">Curitiba, PR</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-08dd00f9-9560-4d2d-9680-5f368fb4896b.png?raw=true" alt="Planta revivida" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/download%20(4).jpeg?raw=true" alt="">
+          <div>
+            <div class="result-name">Rosimeire T.</div>
+            <div class="result-city">Salvador, BA</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-4bdc80ce-f7cd-41ad-8746-62ce33b2b677.png?raw=true" alt="Planta revivida" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/f640f4b591362c49d65b5f9d2c2fce62.jpg?raw=true" alt="">
+          <div>
+            <div class="result-name">Benedita S.</div>
+            <div class="result-city">Fortaleza, CE</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-2242d268-f757-481a-a5f9-d7e97457f5d2.png?raw=true" alt="Planta revivida" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/download%20(2).jpeg?raw=true" alt="">
+          <div>
+            <div class="result-name">Carlos A.</div>
+            <div class="result-city">Porto Alegre, RS</div>
+          </div>
+        </div>
+      </div>
+      <!-- Cópias para loop infinito -->
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-f30d9358-2014-4ba6-9795-5990d7d7622d.png?raw=true" alt="" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/4d453ccacc80cef6799a08474ed7065d.jpg?raw=true" alt="">
+          <div><div class="result-name">Ana Paula M.</div><div class="result-city">São Paulo, SP</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-4a68b561-2038-4a58-a43d-fe4e3a4c100e.png?raw=true" alt="" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/79a0b857dd6d3436297d15628583874f.jpg?raw=true" alt="">
+          <div><div class="result-name">Conceição R.</div><div class="result-city">Belo Horizonte, MG</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/5c001b9bfdcc9e6f7e6cbe492cb4bfcf.jpg?raw=true" alt="" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/c9093bbdfd55c9042aa14aa541e56640.jpg?raw=true" alt="">
+          <div><div class="result-name">Joelma F.</div><div class="result-city">Curitiba, PR</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-08dd00f9-9560-4d2d-9680-5f368fb4896b.png?raw=true" alt="" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/download%20(4).jpeg?raw=true" alt="">
+          <div><div class="result-name">Rosimeire T.</div><div class="result-city">Salvador, BA</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-4bdc80ce-f7cd-41ad-8746-62ce33b2b677.png?raw=true" alt="" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/f640f4b591362c49d65b5f9d2c2fce62.jpg?raw=true" alt="">
+          <div><div class="result-name">Benedita S.</div><div class="result-city">Fortaleza, CE</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <img class="plant-photo" src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-2242d268-f757-481a-a5f9-d7e97457f5d2.png?raw=true" alt="" loading="lazy">
+        <div class="result-card-footer">
+          <img class="result-avatar" src="https://github.com/IsoulDemon/imgs-flores/blob/main/download%20(2).jpeg?raw=true" alt="">
+          <div><div class="result-name">Carlos A.</div><div class="result-city">Porto Alegre, RS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DEPOIMENTOS ==================== -->
+<div class="depo-section">
+  <div class="inner">
+    <h2 class="sec-title">O que nossas clientes estão <em>falando</em></h2>
+
+    <div class="depo-cards">
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p>Minha orquídea não florescia fazia dois anos. Segui a receita do método e em menos de uma semana apareceram dois botões novos. Minha filha não acreditou quando viu!</p>
+        <div class="depo-author">
+          <div class="depo-avatar">
+            <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/4d453ccacc80cef6799a08474ed7065d.jpg?raw=true" alt="Maria das Graças">
+          </div>
+          <div class="depo-author-info">
+            <strong>Maria das Graças, 67 anos</strong>
+            <span>Aposentada — Belo Horizonte, MG</span>
+          </div>
+        </div>
+        <img class="depo-plant-img" src="https://github.com/IsoulDemon/imgs-flores/blob/main/From%20KlickPin%20CF%20460%20Sementes%20D%20Flor%20Orquidea%20Azul%20vermelha%20Rosa%20E%20Outras%20ENVIO%20R%C3%81PIDO%20em%202026%20_%20Orquidea%20Flores%20orquideas%20Orqu%C3%ADdeas%20-%20Pin-897834875755259435.jpg?raw=true" alt="Orquídea da Maria das Graças">
+      </div>
+
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p>Minha roseira estava toda queimada, as folhas amarelas, achei que tinha perdido. Fiz a receita pra rosa do método e em 5 dias ela estava verde de novo. Agora minhas amigas todas querem saber o segredo!</p>
+        <div class="depo-author">
+          <div class="depo-avatar">
+            <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/79a0b857dd6d3436297d15628583874f.jpg?raw=true" alt="Aparecida Souza">
+          </div>
+          <div class="depo-author-info">
+            <strong>Aparecida Souza, 58 anos</strong>
+            <span>Dona de casa — São Paulo, SP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p>Comprei achando que era mais uma coisa que não ia funcionar. Me surpreendi. A receita pra minha samambaia funcionou em 4 dias. Hoje minha varanda parece aquelas fotos de revista.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">
+            <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/c9093bbdfd55c9042aa14aa541e56640.jpg?raw=true" alt="Rosângela Lima">
+          </div>
+          <div class="depo-author-info">
+            <strong>Rosângela Lima, 72 anos</strong>
+            <span>Professora aposentada — Curitiba, PR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p>Nunca imaginei que bicarbonato e canela pudessem salvar minha samambaia. Em 6 dias as folhas já estavam viçosas. Método incrível, recomendo pra todas!</p>
+        <div class="depo-author">
+          <div class="depo-avatar">
+            <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/f640f4b591362c49d65b5f9d2c2fce62.jpg?raw=true" alt="Neide Aparecida">
+          </div>
+          <div class="depo-author-info">
+            <strong>Neide Aparecida, 61 anos</strong>
+            <span>Aposentada — Campinas, SP</span>
+          </div>
+        </div>
+        <img class="depo-plant-img" src="https://github.com/IsoulDemon/imgs-flores/blob/main/d3f3f67633e6eadfed4decb33e89514d.jpg?raw=true" alt="Planta da Neide Aparecida">
+      </div>
+
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <p>Meu antúrio estava com as folhas todas murchas e com manchas. Achei que fosse perder ele. Usou a receita do método e em uma semana estava lindo! Recomendo muito.</p>
+        <div class="depo-author">
+          <div class="depo-avatar">
+            <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/download%20(4).jpeg?raw=true" alt="Joselita R.">
+          </div>
+          <div class="depo-author-info">
+            <strong>Joselita R., 55 anos</strong>
+            <span>Comerciante — Goiânia, GO</span>
+          </div>
+        </div>
+        <img class="depo-plant-img" src="https://github.com/IsoulDemon/imgs-flores/blob/main/7d53877865c6c321d278064b37d97179.jpg?raw=true" alt="Planta da Joselita">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== OFERTA ==================== -->
+<div class="oferta-section" id="oferta">
+  <div class="inner">
+    <h2 class="sec-title" style="color:#fff">Tudo que você vai receber <em>agora</em></h2>
+
+    <div class="oferta-card">
+      <div class="oferta-header">
+        <h3>🌿 Método Michaux — Acesso Completo</h3>
+        <p>Receitas para mais de 80 tipos de plantas + bônus exclusivos</p>
+      </div>
+      <div class="oferta-body">
+
+        <!-- Mockup produto no card da oferta, acima do preço -->
+        <div class="oferta-mockup">
+          <img src="https://github.com/IsoulDemon/imgs-flores/blob/main/grok-image-928e9588-6c96-4804-a50c-165ab016c995-removebg-preview.png?raw=true" alt="Receita Botânica - Produto">
+        </div>
+
+        <ul class="bonus-list">
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <div class="bonus-name">📗 Guia Completo de Receitas Botânicas</div>
+              <div style="font-size:14px; color:#666; margin-top:2px">Mais de +500 receitas para orquídeas, rosas, suculentas, samambaia, antúrio, violeta e muito mais</div>
+              <div class="bonus-val">Valor: R$97,00</div>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <div class="bonus-name">🌺 Bônus: Guia de Florescimento</div>
+              <div style="font-size:14px; color:#666; margin-top:2px">Como fazer qualquer planta florir, mesmo fora de época — o segredo dos jardineiros europeus</div>
+              <div class="bonus-val">Valor: R$47,00</div>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <div class="bonus-name">🌱 Bônus: Receitas de Adubo Natural Caseiro</div>
+              <div style="font-size:14px; color:#666; margin-top:2px">Faça o seu próprio adubo em casa, melhor e mais barato do que qualquer produto da floricultura</div>
+              <div class="bonus-val">Valor: R$37,00</div>
+            </div>
+          </li>
+          <li>
+            <div class="check">✓</div>
+            <div>
+              <div class="bonus-name">🆕 Bônus: Atualizações por 12 meses</div>
+              <div style="font-size:14px; color:#666; margin-top:2px">Toda nova receita que for adicionada ao método você recebe automaticamente, sem custo extra</div>
+              <div class="bonus-val">Valor: R$29,00</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="preco-ancora">
+          <span class="de">De R$210,00</span>
+          <span class="por">Hoje, por apenas</span>
+          <span class="valor">R$27<sup style="font-size:24px">,90</sup></span>
+          <div class="parcela">Pagamento único · Acesso imediato</div>
+          <div class="economia">🔥 Você economiza R$182,10</div>
+        </div>
+
+        <!-- JUSTIFICATIVA DE PREÇO -->
+        <div class="justif">
+          <button class="justif-toggle" onclick="toggleJustif(this)">
+            <span>💡 Por que esse preço tão baixo? Entenda aqui</span>
+            <span class="arrow-glow">▼</span>
+          </button>
+          <div class="justif-content">
+            <p>As receitas do <strong>Método Michaux</strong> fazem parte de um acervo botânico que, em sua forma original e exclusiva, é acessado por jardineiros profissionais e estudiosos da botânica por valores que passam de <strong>R$2.000</strong>.</p>
+            <br>
+            <p>Eu sou uma pessoa apaixonada por plantas — assim como você. E sempre achei injusto que um conhecimento tão valioso ficasse restrito a quem pode pagar caro por consultoria especializada.</p>
+            <br>
+            <p>Por isso decidi digitalizar esse material e disponibilizá-lo por um valor que qualquer pessoa que ama plantas consiga pagar. <strong>R$27,90</strong> é menos do que um adubo comprado no mercado — que provavelmente não vai funcionar para a sua planta específica.</p>
+            <br>
+            <p>É o acesso à receita certa, na hora certa, para a planta certa. Isso não tem preço — mas eu coloquei um bem baixinho assim mesmo. 🌿</p>
+          </div>
+        </div>
+
+        <br>
+        <a href="https://ggcheckout.app/checkout/v2/siIMiQ296nVYH5FS237Z" class="btn-cta">
+          🌿 Quero Acesso Agora por R$27,90
+          <small>Clique aqui · Pagamento 100% seguro</small>
+        </a>
+
+        <div style="display:flex; justify-content:center; gap:18px; margin-top:16px; flex-wrap:wrap">
+          <span style="font-size:13px; color:#888">🔒 Compra segura</span>
+          <span style="font-size:13px; color:#888">💳 Cartão, Pix ou Boleto</span>
+          <span style="font-size:13px; color:#888">✅ Acesso imediato</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== COMO FUNCIONA ==================== -->
+<div class="como-funciona">
+  <div class="inner">
+    <h2 class="sec-title">Como <em>funciona</em>? É simples assim:</h2>
+    <p class="body-text" style="text-align:center">Para quem não está muito acostumada com compras online — fique tranquila, é bem fácil. Olha só:</p>
+
+    <div class="passo-a-passo">
+      <div class="passo">
+        <div class="passo-esq"><div class="passo-num">1</div><div class="passo-line"></div></div>
+        <div class="passo-info">
+          <span class="tag">1 Minuto</span>
+          <h4>Clique no botão verde</h4>
+          <p>Você vai para uma página segura de pagamento. Pode pagar com cartão de crédito, débito, Pix ou boleto bancário.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-esq"><div class="passo-num">2</div><div class="passo-line"></div></div>
+        <div class="passo-info">
+          <span class="tag">Imediato</span>
+          <h4>Recebe o acesso no seu e-mail</h4>
+          <p>Assim que o pagamento for confirmado, você recebe um e-mail com o link de acesso. É só clicar e entrar.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-esq"><div class="passo-num">3</div><div class="passo-line"></div></div>
+        <div class="passo-info">
+          <span class="tag">No seu celular</span>
+          <h4>Abre pelo celular, computador ou tablet</h4>
+          <p>Não precisa instalar nada. O material abre direto no navegador — o mesmo que você usa para ver o WhatsApp ou o YouTube.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-esq"><div class="passo-num">4</div><div class="passo-line"></div></div>
+        <div class="passo-info">
+          <span class="tag">Fácil de achar</span>
+          <h4>Procura a receita da sua planta</h4>
+          <p>Dentro do material, basta procurar pelo nome da sua planta. Cada receita está explicada em linguagem simples, passo a passo.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-esq"><div class="passo-num">5</div><div class="passo-line"></div></div>
+        <div class="passo-info">
+          <span class="tag">Em poucos dias</span>
+          <h4>Aplica a receita e aguarda</h4>
+          <p>Todos os ingredientes são caseiros. Você vai ao armário, prepara e aplica. Em dias, você já deve ver a melhora.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GARANTIA ==================== -->
+<div class="garantia-section">
+  <div class="inner">
+    <h2 class="sec-title">Sem risco nenhum pra você</h2>
+    <div class="garantia-box">
+      <div class="garantia-icon">🛡️</div>
+      <h3>Garantia de 7 dias — sem pergunta</h3>
+      <p>Se você acessar o material, aplicar alguma receita, e não ficar satisfeita por qualquer motivo — é só me mandar uma mensagem em até 7 dias e eu devolvo 100% do seu dinheiro. Sem burocracia, sem perguntas, sem enrolação.</p>
+      <br>
+      <p>Eu faço essa garantia porque sei que o método funciona. Mas quero que você se sinta completamente segura para experimentar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FAQ ==================== -->
+<div class="faq-section">
+  <div class="inner">
+    <h2 class="sec-title">Dúvidas <em>frequentes</em></h2>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>O método serve para qualquer planta?</span><span class="arrow">▼</span></button>
+      <div class="faq-a">O método cobre mais de 80 tipos de plantas populares no Brasil — orquídeas, rosas, suculentas, samambaia, antúrio, violeta africana, roseira, jade, espada-de-são-jorge, entre muitas outras. Se a sua planta estiver na lista, há uma receita feita pra ela.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Os ingredientes são difíceis de achar?</span><span class="arrow">▼</span></button>
+      <div class="faq-a">Não. A grande maioria das receitas usa ingredientes que você provavelmente já tem em casa: vinagre, bicarbonato de sódio, canela em pó, casca de ovo, mel, água com limão. Tudo simples, barato e natural.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Funciona no celular? Precisa baixar algum aplicativo?</span><span class="arrow">▼</span></button>
+      <div class="faq-a">Funciona perfeitamente no celular, computador ou tablet. Não precisa baixar nada — o acesso é pelo navegador mesmo, igual você acessa sites e o YouTube. Bem simples.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Em quanto tempo verei resultado?</span><span class="arrow">▼</span></button>
+      <div class="faq-a">A maioria das clientes relata melhora visível entre 3 e 7 dias após a primeira aplicação. Plantas muito debilitadas podem levar um pouco mais. Mas o começo da recuperação — folhas mais firmes, cores voltando — costuma aparecer rápido.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>E se eu não gostar? Tenho como pedir o dinheiro de volta?</span><span class="arrow">▼</span></button>
+      <div class="faq-a">Sim! Você tem 7 dias de garantia total. Se por qualquer motivo não ficar satisfeita, é só entrar em contato e devolvemos 100% do valor pago. Sem pergunta, sem dificuldade.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)"><span>Como faço para pagar? É seguro?</span><span class="arrow">▼</span></button>
+      <div class="faq-a">Você pode pagar com cartão de crédito, débito, Pix ou boleto bancário. O processo é 100% seguro — os dados são protegidos com a mesma tecnologia dos grandes bancos. Você não vai ter nenhum problema.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CTA FINAL ==================== -->
+<div style="background: linear-gradient(160deg, var(--verde-escuro), #0d2410); padding:70px 20px; text-align:center">
+  <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(24px,6vw,40px); color:#fff; max-width:560px; margin:0 auto 16px; line-height:1.3">
+    Sua planta está esperando por você 🌿
+  </h2>
+  <p style="color:rgba(255,255,255,0.8); max-width:480px; margin:0 auto 30px; font-size:16px; line-height:1.7">
+    Não precisa continuar assistindo ela sofrer sem saber o que fazer. A receita certa existe — e agora você pode ter ela na palma da mão.
+  </p>
+  <a href="https://ggcheckout.app/checkout/v2/siIMiQ296nVYH5FS237Z" class="btn-cta" style="max-width:480px">
+    🌺 Sim, Quero Reviver Minha Planta Agora
+    <small>Acesso imediato por R$27,90 · Garantia de 7 dias</small>
+  </a>
+  <p style="color:rgba(255,255,255,0.4); margin-top:20px; font-size:12px">
+    🔒 Compra 100% segura · Pagamento criptografado · Acesso imediato após confirmação
+  </p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 — Método Michaux. Todos os direitos reservados.</p>
+  <p style="margin-top:6px">
+    <a href="#">Termos de Uso</a> · <a href="#">Política de Privacidade</a> · <a href="#">Suporte</a>
+  </p>
+  <p style="margin-top:10px; font-size:11px; opacity:0.7">
+    Este produto é digital e entregue imediatamente após confirmação do pagamento.<br>
+    Os resultados podem variar de acordo com o tipo de planta e condições de cultivo.
+  </p>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta" id="floatingCta">
+  <a href="https://ggcheckout.app/checkout/v2/siIMiQ296nVYH5FS237Z" class="btn-cta">
+    🌿 Acessar por R$27,90 · Garantia 7 dias
+  </a>
+</div>
+
+<script>
+// ===================== FAQ =====================
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('open'));
+  if (!isOpen) {
+    answer.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+
+function toggleJustif(btn) {
+  const content = btn.nextElementSibling;
+  content.classList.toggle('open');
+  const arrow = btn.querySelector('.arrow-glow');
+  arrow.textContent = content.classList.contains('open') ? '▲' : '▼';
+}
+
+// ===================== FLOATING CTA =====================
+const floatingCta = document.getElementById('floatingCta');
+window.addEventListener('scroll', () => {
+  floatingCta.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ===================== SCROLL ARROWS =====================
+const scrollArrow = document.getElementById('scrollArrow');
+window.addEventListener('scroll', () => {
+  scrollArrow.style.display = window.scrollY > 300 ? 'none' : 'flex';
+});
+
+// ===================== TOAST NOTIFICATIONS =====================
+const purchaseMessages = [
+  { name: "Maria F.", city: "Belo Horizonte, MG", plant: "orquídea" },
+  { name: "Aparecida S.", city: "São Paulo, SP", plant: "roseira" },
+  { name: "Rosângela L.", city: "Curitiba, PR", plant: "samambaia" },
+  { name: "Conceição M.", city: "Salvador, BA", plant: "antúrio" },
+  { name: "Benedita O.", city: "Fortaleza, CE", plant: "jade" },
+  { name: "Terezinha V.", city: "Porto Alegre, RS", plant: "violeta" },
+  { name: "Ivone C.", city: "Recife, PE", plant: "espada-de-são-jorge" },
+  { name: "Dalva R.", city: "Goiânia, GO", plant: "suculenta" },
+  { name: "Neusa P.", city: "Manaus, AM", plant: "begônia" },
+  { name: "Irene A.", city: "Campinas, SP", plant: "cactus" },
+];
+
+let toastIndex = 0;
+const container = document.getElementById('toast-container');
+
+function showToast() {
+  const msg = purchaseMessages[toastIndex % purchaseMessages.length];
+  toastIndex++;
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span class="toast-icon">🛒</span><div><strong>${msg.name}</strong> de ${msg.city}<br><small>acabou de adquirir o método para <em>${msg.plant}</em></small></div>`;
+  container.appendChild(toast);
+  setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 4200);
+}
+
+setTimeout(() => {
+  showToast();
+  setInterval(showToast, Math.random() * 17000 + 18000);
+}, 4000);
+
+// ===================== ANIMAÇÃO ORQUÍDEA =====================
+(function() {
+  const canvas = document.getElementById('orchid-canvas');
+  const ctx = canvas.getContext('2d');
+  const wrap = document.getElementById('gameWrap');
+
+  // Estado da planta: 0=murcha, 1=revivendo, 2=florida
+  let plantHealth = 0; // 0 to 1
+  let particles = [];
+  let glowParticles = [];
+  let sprayerPos = { x: -200, y: -200 };
+  let isSpraying = false;
+  let animFrame;
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  // Desenha a planta em canvas
+  function drawPlant(health) {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Fundo suave
+    const bgGrad = ctx.createRadialGradient(W/2, H*0.8, 10, W/2, H*0.8, W*0.7);
+    bgGrad.addColorStop(0, `rgba(45,90,53,${0.05 + health * 0.12})`);
+    bgGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const cx = W / 2;
+    const baseY = H - 30;
+
+    // Vaso
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - 44, baseY - 10);
+    ctx.lineTo(cx - 36, baseY - 70);
+    ctx.lineTo(cx + 36, baseY - 70);
+    ctx.lineTo(cx + 44, baseY - 10);
+    ctx.closePath();
+    const pGrad = ctx.createLinearGradient(cx-44, 0, cx+44, 0);
+    pGrad.addColorStop(0, '#6b3a2a');
+    pGrad.addColorStop(0.5, '#8b5a3a');
+    pGrad.addColorStop(1, '#5a2a1a');
+    ctx.fillStyle = pGrad;
+    ctx.fill();
+    // Borda do vaso
+    ctx.beginPath();
+    ctx.moveTo(cx - 50, baseY - 10);
+    ctx.lineTo(cx + 50, baseY - 10);
+    ctx.lineTo(cx + 44, baseY);
+    ctx.lineTo(cx - 44, baseY);
+    ctx.closePath();
+    ctx.fillStyle = '#7a4a2a';
+    ctx.fill();
+    ctx.restore();
+
+    // Terra no vaso
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY - 70, 36, 8, 0, 0, Math.PI * 2);
+    const soilColor = lerp(0.3, 0.6, health);
+    ctx.fillStyle = `hsl(28, 50%, ${Math.round(soilColor * 100)}%)`;
+    ctx.fill();
+    ctx.restore();
+
+    // Haste principal
+    const stemHeight = 160 + health * 30;
+    const sway = Math.sin(Date.now() * 0.001) * (1 - health) * 10;
+    const droopFactor = (1 - health);
+
+    // Caule
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY - 70);
+    const cp1x = cx + sway * 2;
+    const cp1y = baseY - 70 - stemHeight * 0.5;
+    const cp2x = cx + sway - droopFactor * 20;
+    const cp2y = baseY - 70 - stemHeight * 0.85;
+    const endX = cx + sway - droopFactor * 30;
+    const endY = baseY - 70 - stemHeight;
+    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+    ctx.strokeStyle = `hsl(${lerp(85, 115, health)}, ${lerp(30, 60, health)}%, ${lerp(25, 38, health)}%)`;
+    ctx.lineWidth = lerp(2, 5, health);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    // Folhas
+    const leafConfigs = [
+      { t: 0.3, dir: -1, size: lerp(28, 52, health) },
+      { t: 0.55, dir: 1, size: lerp(24, 46, health) },
+      { t: 0.75, dir: -1, size: lerp(20, 42, health) },
+    ];
+
+    leafConfigs.forEach(({ t, dir, size }) => {
+      const bx = lerp(cx, endX, t);
+      const by = lerp(baseY - 70, endY, t);
+      const leafDroop = droopFactor * 30;
+
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(dir * (0.8 - health * 0.4) + (droopFactor * 0.5 * dir));
+
+      const leafGrad = ctx.createLinearGradient(-size, 0, size, 0);
+      leafGrad.addColorStop(0, `hsl(${lerp(60, 120, health)}, ${lerp(30, 70, health)}%, ${lerp(25, 42, health)}%)`);
+      leafGrad.addColorStop(1, `hsl(${lerp(70, 130, health)}, ${lerp(35, 65, health)}%, ${lerp(30, 48, health)}%)`);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(dir * size * 0.5, -size * 0.4 + leafDroop, dir * size, -size * 0.1 + leafDroop, dir * size * 0.8, size * 0.3 + leafDroop);
+      ctx.bezierCurveTo(dir * size * 0.4, size * 0.5 + leafDroop, 0, size * 0.2 + leafDroop, 0, 0);
+      ctx.fillStyle = leafGrad;
+      ctx.fill();
+
+      // Nervura
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(dir * size * 0.7, size * 0.1 + leafDroop);
+      ctx.strokeStyle = `hsla(${lerp(70, 130, health)}, 40%, 35%, 0.5)`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Flores (aparecem com saúde > 0.5)
+    if (health > 0.4) {
+      const flowerAlpha = (health - 0.4) / 0.6;
+      const flowerConfigs = [
+        { x: endX, y: endY },
+        { x: endX - 18, y: endY + 12 },
+        { x: endX + 16, y: endY + 8 },
+      ];
+
+      flowerConfigs.forEach(({ x, y }, i) => {
+        if (i > 0 && health < 0.65) return;
+        ctx.save();
+        ctx.globalAlpha = flowerAlpha * (i === 0 ? 1 : 0.8);
+        const petalCount = 5;
+        const petalR = lerp(0, 14, flowerAlpha);
+        const hue = [320, 280, 300][i];
+
+        for (let p = 0; p < petalCount; p++) {
+          const angle = (p / petalCount) * Math.PI * 2;
+          const px = x + Math.cos(angle) * petalR;
+          const py = y + Math.sin(angle) * petalR;
+          ctx.beginPath();
+          ctx.ellipse(px, py, petalR * 0.7, petalR * 0.45, angle, 0, Math.PI * 2);
+          ctx.fillStyle = `hsl(${hue}, 80%, ${lerp(50, 75, flowerAlpha)}%)`;
+          ctx.fill();
+        }
+        // Centro da flor
+        ctx.beginPath();
+        ctx.arc(x, y, petalR * 0.45, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(50, 95%, 65%)`;
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    // Partículas de spray (gotas brilhantes)
+    glowParticles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      const pg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      pg.addColorStop(0, 'rgba(120,255,180,0.9)');
+      pg.addColorStop(1, 'rgba(80,200,120,0)');
+      ctx.fillStyle = pg;
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Brilho de saúde
+    if (health > 0.6) {
+      const glow = (health - 0.6) / 0.4;
+      const sparkles = Math.floor(health * 8);
+      for (let i = 0; i < sparkles; i++) {
+        const sx = endX + (Math.random() - 0.5) * 60;
+        const sy = endY + (Math.random() - 0.5) * 60;
+        ctx.save();
+        ctx.globalAlpha = Math.random() * glow * 0.8;
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.random() * 3 + 1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(180,255,200,0.9)';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  function updateParticles() {
+    glowParticles = glowParticles.filter(p => p.alpha > 0.01);
+    glowParticles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.alpha *= 0.93;
+      p.r *= 0.97;
+    });
+  }
+
+  function sprayAt(canvasX, canvasY) {
+    // Adiciona partículas brilhantes
+    for (let i = 0; i < 6; i++) {
+      glowParticles.push({
+        x: canvasX + (Math.random() - 0.5) * 30,
+        y: canvasY + (Math.random() - 0.5) * 30,
+        vx: (Math.random() - 0.5) * 2,
+        vy: (Math.random() - 0.5) * 2 - 1,
+        alpha: 0.8 + Math.random() * 0.2,
+        r: Math.random() * 5 + 2
+      });
+    }
+    // Aumenta saúde da planta
+    plantHealth = Math.min(1, plantHealth + 0.015);
+  }
+
+  function getCanvasPos(e, rect) {
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    let clientX, clientY;
+    if (e.touches) {
+      clientX = e.touches[0].clientX;
+      clientY = e.touches[0].clientY;
+    } else {
+      clientX = e.clientX;
+      clientY = e.clientY;
+    }
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY
+    };
+  }
+
+  // Mouse / touch events no canvas
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const pos = getCanvasPos(e, rect);
+    sprayerPos = pos;
+    if (isSpraying) sprayAt(pos.x, pos.y);
+  });
+
+  canvas.addEventListener('mousedown', e => {
+    isSpraying = true;
+    const rect = canvas.getBoundingClientRect();
+    const pos = getCanvasPos(e, rect);
+    sprayAt(pos.x, pos.y);
+  });
+
+  canvas.addEventListener('mouseup', () => { isSpraying = false; });
+  canvas.addEventListener('mouseleave', () => { isSpraying = false; });
+
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    isSpraying = true;
+    const rect = canvas.getBoundingClientRect();
+    const pos = getCanvasPos(e, rect);
+    sprayerPos = pos;
+    sprayAt(pos.x, pos.y);
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const pos = getCanvasPos(e, rect);
+    sprayerPos = pos;
+    if (isSpraying) sprayAt(pos.x, pos.y);
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', () => { isSpraying = false; });
+
+  function loop() {
+    updateParticles();
+    drawPlant(plantHealth);
+    animFrame = requestAnimationFrame(loop);
+  }
+
+  loop();
+})();
+</script>
+
+</body>
+</html>
